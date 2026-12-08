@@ -27,6 +27,7 @@
                         <td><?= $e($money($item['product']->price)) ?></td>
                         <td>
                             <form class="row-form" action="/cart/update" method="post">
+                                <input type="hidden" name="_token" value="<?= $e($csrf) ?>">
                                 <input type="hidden" name="product_id" value="<?= $e($item['product']->id) ?>">
                                 <input type="number" name="quantity" min="1" max="999" step="1" value="<?= $e($item['quantity']) ?>"
                                        aria-label="Количество: <?= $e($item['product']->name) ?>" required>
@@ -36,6 +37,7 @@
                         <td><?= $e($money($item['subtotal'])) ?></td>
                         <td>
                             <form action="/cart/remove" method="post">
+                                <input type="hidden" name="_token" value="<?= $e($csrf) ?>">
                                 <input type="hidden" name="product_id" value="<?= $e($item['product']->id) ?>">
                                 <button class="button secondary" type="submit">Удалить</button>
                             </form>
@@ -46,4 +48,5 @@
         </table>
     </div>
     <p class="total">Итого: <?= $e($money($total)) ?></p>
+    <a class="button" href="/checkout">Оформить заказ</a>
 <?php endif; ?>

@@ -114,3 +114,13 @@ tbody tr:last-child > * { border-bottom: 0; }
 .notice { background: #e4eee6; border-radius: 6px; padding: 10px 14px; }
 
 .error { color: #962e2e; background: #f7e6e3; }
+
+.order-form { max-width: 520px; }
+
+.order-form label { margin-top: 12px; }
+
+.field-error { color: #962e2e; font-size: 0.9rem; }
+
+.field-error:empty { display: none; }
+
+.order-form [aria-invalid="true"] { border-color: #962e2e; }
