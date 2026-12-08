@@ -2,13 +2,16 @@
 
 declare(strict_types=1);
 
+use App\Controller\CartController;
 use App\Controller\CatalogController;
 use App\Controller\ErrorController;
 use App\Controller\HomeController;
 use App\Core\Data;
 use App\Core\Router;
+use App\Core\Session;
 use App\Core\View;
 use App\Repository\ProductRepository;
+use App\Service\CartService;
 
 spl_autoload_register(static function (string $class): void {
     if (!str_starts_with($class, 'App\\')) {
@@ -24,11 +27,17 @@ spl_autoload_register(static function (string $class): void {
 
 $root = dirname(__DIR__);
 $dataset = $root . '/dataset';
-$view = new View($root . '/views', Data::json($dataset . '/pages.json'));
+session_start();
+$session = new Session();
+$products = new ProductRepository($dataset, Data::json($root . '/data/catalog-meta.json'));
+$cart = new CartService($products);
+$view = new View($root . '/views', Data::json($dataset . '/pages.json'), [
+    'cartCount' => $cart->summary($session->cart())['count'],
+]);
 $home = new HomeController($view, $dataset . '/assets/shop-logo.svg');
 $errors = new ErrorController($view);
-$products = new ProductRepository($dataset, Data::json($root . '/data/catalog-meta.json'));
 $catalog = new CatalogController($view, $products, $errors);
+$basket = new CartController($view, $session, $products, $cart, $errors);
 $controllers = [
     'HomeController' => $home,
     'CatalogController' => $catalog,
@@ -43,5 +52,10 @@ foreach (Data::csv($dataset . '/routes.csv') as $route) {
 
 $router->add('GET', '/product/{id}', $catalog->show(...));
 $router->add('GET', '/shop-logo', $home->logo(...));
+
+$router->add('GET', '/cart', $basket->index(...));
+$router->add('POST', '/cart/add', $basket->add(...));
+$router->add('POST', '/cart/update', $basket->update(...));
+$router->add('POST', '/cart/remove', $basket->remove(...));
 
 return $router;

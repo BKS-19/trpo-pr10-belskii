@@ -6,8 +6,11 @@ namespace App\Core;
 
 final class View
 {
-    public function __construct(private string $directory, private array $site)
-    {
+    public function __construct(
+        private string $directory,
+        private array $site,
+        private array $layout = []
+    ) {
     }
 
     public function render(string $template, array $data = [], int $status = 200): void
@@ -28,6 +31,7 @@ final class View
         ) . ' ₽';
 
         $site = $this->site;
+        extract($this->layout, EXTR_SKIP);
         extract($data, EXTR_SKIP);
 
         ob_start();
