@@ -16,6 +16,7 @@
         <nav aria-label="Основная навигация">
             <a href="/catalog">Каталог</a>
             <a href="/about">О магазине</a>
+            <a href="/cart">Корзина (<?= $e($cartCount) ?>)</a>
         </nav>
     </div>
 </header>

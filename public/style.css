@@ -88,3 +88,29 @@ input, select {
 }
 
 .muted { color: #52635b; }
+
+.add-form { margin-top: 16px; }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+
+table { width: 100%; background: white; border-collapse: collapse; }
+
+th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border); }
+
+thead { background: #e4eee6; }
+
+tbody tr:last-child > * { border-bottom: 0; }
+
+.row-form { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.row-form input { width: 5rem; }
+
+.secondary { background: white; color: var(--green); }
+
+.secondary:hover { background: #e4eee6; }
+
+.total { font-size: 1.2rem; font-weight: 700; }
+
+.notice { background: #e4eee6; border-radius: 6px; padding: 10px 14px; }
+
+.error { color: #962e2e; background: #f7e6e3; }
