@@ -16,4 +16,9 @@ final class ErrorController
     {
         $this->view->render('errors/404', ['title' => 'Страница не найдена'], 404);
     }
+
+    public function forbidden(): void
+    {
+        $this->view->render('errors/forbidden', ['title' => 'Запрос отклонён'], 403);
+    }
 }

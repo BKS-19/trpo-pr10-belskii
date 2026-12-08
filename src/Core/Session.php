@@ -28,4 +28,24 @@ final class Session
 
         return $message;
     }
+
+    public function token(): string
+    {
+        return $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
+    }
+
+    public function validToken(mixed $value): bool
+    {
+        return is_string($value) && hash_equals($this->token(), $value);
+    }
+
+    public function rememberOrder(string $id): void
+    {
+        $_SESSION['last_order_id'] = $id;
+    }
+
+    public function lastOrder(): ?string
+    {
+        return $_SESSION['last_order_id'] ?? null;
+    }
 }
