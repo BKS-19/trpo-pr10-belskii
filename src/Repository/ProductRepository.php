@@ -13,19 +13,20 @@ final class ProductRepository
     private array $categories = [];
     private array $products = [];
 
-    public function __construct(string $dataset)
+    public function __construct(string $dataset, array $categoryByProduct = [])
     {
         foreach (Data::json($dataset . '/categories.json') as $row) {
             $this->categories[$row['id']] = new Category($row['id'], $row['name']);
         }
 
         foreach (Data::json($dataset . '/products.json') as $row) {
+            $categoryId = $row['category_id'] ?? $categoryByProduct[$row['id']] ?? 0;
             $this->products[$row['id']] = new Product(
                 $row['id'],
                 $row['name'],
                 (int) round($row['price'] * 100),
-                $this->categories[$row['category_id']] ?? null,
-                $row['stock']
+                $this->categories[$categoryId] ?? null,
+                $row['stock'] ?? null
             );
         }
     }
