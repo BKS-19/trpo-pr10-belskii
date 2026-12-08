@@ -24,7 +24,7 @@ final class OrderValidator
     {
         $errors = [];
 
-        if ($values['name'] === '' || strlen($values['name']) > 240) {
+        if (preg_match('/\A.{1,80}\z/us', $values['name']) !== 1) {
             $errors['name'] = 'Введите имя длиной до 80 символов.';
         }
 
@@ -35,7 +35,7 @@ final class OrderValidator
         if (!isset($methods[$values['delivery']])) {
             $errors['delivery'] = 'Выберите способ доставки из списка.';
         } elseif ($values['delivery'] !== 'pickup'
-            && ($values['address'] === '' || strlen($values['address']) > 600)
+            && preg_match('/\A.{1,200}\z/us', $values['address']) !== 1
         ) {
             $errors['address'] = 'Введите адрес доставки длиной до 200 символов.';
         }
